@@ -1,0 +1,167 @@
+{
+  "benchmark": "fixed hand-authored fixture v1",
+  "warning": "small synthetic fixture; not representative live-news evaluation",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "logical_cpu_count": 12,
+    "system_ram_gb": 15.6,
+    "python": "3.12.16"
+  },
+  "deduplication": {
+    "method": "two-document TF-IDF cosine (lexical baseline)",
+    "pair_count": 20,
+    "positive_pairs": 10,
+    "negative_pairs": 10,
+    "threshold_sweep": {
+      "0.2": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235294117647058,
+        "tp": 7,
+        "fp": 0,
+        "fn": 3
+      },
+      "0.3": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714285714285715,
+        "tp": 4,
+        "fp": 0,
+        "fn": 6
+      },
+      "0.4": {
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615384615384615,
+        "tp": 3,
+        "fp": 0,
+        "fn": 7
+      },
+      "0.46": {
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615384615384615,
+        "tp": 3,
+        "fp": 0,
+        "fn": 7
+      },
+      "0.5": {
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.33333333333333337,
+        "tp": 2,
+        "fp": 0,
+        "fn": 8
+      },
+      "0.6": {
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.33333333333333337,
+        "tp": 2,
+        "fp": 0,
+        "fn": 8
+      },
+      "0.7": {
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 10
+      },
+      "0.8": {
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 10
+      }
+    },
+    "best_fixture_threshold": "0.2",
+    "best_fixture_metrics": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.8235294117647058,
+      "tp": 7,
+      "fp": 0,
+      "fn": 3
+    },
+    "mean_similarity_ms": 0.017050900030881166
+  },
+  "classification": {
+    "method": "keyword scoring",
+    "sample_count": 11,
+    "correct": 11,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "mean_article_classification_ms": 0.010934900026768446,
+    "predictions": [
+      {
+        "expected": "Research",
+        "predicted": "Research"
+      },
+      {
+        "expected": "Models & Releases",
+        "predicted": "Models & Releases"
+      },
+      {
+        "expected": "Business",
+        "predicted": "Business"
+      },
+      {
+        "expected": "Policy & Safety",
+        "predicted": "Policy & Safety"
+      },
+      {
+        "expected": "Healthcare",
+        "predicted": "Healthcare"
+      },
+      {
+        "expected": "Education",
+        "predicted": "Education"
+      },
+      {
+        "expected": "Robotics",
+        "predicted": "Robotics"
+      },
+      {
+        "expected": "Computer Vision",
+        "predicted": "Computer Vision"
+      },
+      {
+        "expected": "Language & NLP",
+        "predicted": "Language & NLP"
+      },
+      {
+        "expected": "AI Infrastructure",
+        "predicted": "AI Infrastructure"
+      },
+      {
+        "expected": "General AI",
+        "predicted": "General AI"
+      }
+    ]
+  },
+  "extractive_summary": {
+    "method": "first three sentences",
+    "output": "Researchers released a new artificial intelligence benchmark today. The evaluation compares several language models on reasoning tasks. The team says the results will help developers identify system strengths.",
+    "word_count": 28,
+    "latency_ms": 0.013738499954342842,
+    "rouge_against_fixture_reference": {
+      "rouge1_f1": 1.0,
+      "rouge2_f1": 1.0,
+      "rougeL_f1": 1.0,
+      "note": "Reference is the exact expected first-three-sentence extractive output; this is a self-consistency check, not an independent summary-quality result."
+    }
+  },
+  "stage_timings_ms": {
+    "cleaning_mean": 0.010904899798333645,
+    "tfidf_pair_similarity_mean": 0.017050900030881166,
+    "keyword_classification_mean": 0.010934900026768446,
+    "extractive_summary_mean": 0.013738499954342842,
+    "measurement": "mean of 1,000 warmed local calls/inserts; excludes network, model loading and full pipeline",
+    "sqlite_insert_mean": 0.0014055999927222729
+  }
+}

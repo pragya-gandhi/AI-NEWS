@@ -1,0 +1,12 @@
+# Local app data and generated files
+data/
+*.db
+*.sqlite
+__pycache__/
+*.py[cod]
+rendered-report/
+
+# The measured report contains student/personal details and is a local deliverable,
+# not part of the code repository.
+*.docx
+~$*.docx
